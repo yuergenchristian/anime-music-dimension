@@ -6,6 +6,12 @@ import { RestingLayout } from "./layouts/RestingLayout/RestingLayout";
 import { ThemedSongLayout } from "./layouts/ThemedSongLayout/ThemedSongLayout";
 import "./SongStage.css";
 
+import { NostalgiaLayout } from "./layouts/NostalgiaLayout/NostalgiaLayout";
+import { OtonaLayout } from "./layouts/OtonaLayout/OtonaLayout";
+import { FriendshipLayout } from "./layouts/FriendshipLayout/FriendshipLayout";
+import { PetsLayout } from "./layouts/PetsLayout/PetsLayout";
+import { KokoroeLayout } from "./layouts/KokoroeLayout/KokoroeLayout";
+
 type SongStageProps = {
 	song: Song;
 	currentSongIndex: number;
@@ -44,17 +50,25 @@ export function SongStage({
 		switch (song.theme) {
 			case "dendro-observation":
 				return <ObservationLayout song={song} />;
-
+		
 			case "cryo-resting":
 				return <RestingLayout song={song} />;
-
+		
 			case "festival-nostalgia":
+				return <NostalgiaLayout song={song} />;
+		
 			case "ghost-carnival":
+				return <OtonaLayout song={song} />;
+		
 			case "cat-lounge":
+				return <FriendshipLayout song={song} />;
+		
 			case "memory-pet":
+				return <PetsLayout song={song} />;
+		
 			case "spark-knight-adventure":
-				return <ThemedSongLayout song={song} />;
-
+				return <KokoroeLayout song={song} />;
+		
 			default:
 				return <ThemedSongLayout song={song} />;
 		}
