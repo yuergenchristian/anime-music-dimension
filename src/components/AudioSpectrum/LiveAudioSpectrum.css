@@ -1,0 +1,12 @@
+.live-audio-spectrum span {
+	height: var(--bar-height);
+}
+
+.live-audio-spectrum.is-live span {
+	animation: none;
+	transition: height 0.06s linear, opacity 0.06s linear;
+}
+
+.live-audio-spectrum.is-idle span {
+	animation-delay: var(--bar-delay);
+}

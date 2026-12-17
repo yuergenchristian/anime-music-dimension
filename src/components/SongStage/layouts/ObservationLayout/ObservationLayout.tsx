@@ -1,5 +1,5 @@
-import type { CSSProperties } from "react";
 import type { Song } from "../../../../types/song";
+import { LiveAudioSpectrum } from "../../../AudioSpectrum/LiveAudioSpectrum";
 import { CharacterHero } from "../../shared/CharacterHero/CharacterHero";
 import { ObservationScanOverlay } from "./components/ObservationScanOverlay/ObservationScanOverlay";
 import { ObservationSkillPanel } from "./components/ObservationSkillPanel/ObservationSkillPanel";
@@ -8,8 +8,6 @@ import "./ObservationLayout.css";
 type ObservationLayoutProps = {
 	song: Song;
 };
-
-const spectrumBarPattern = [28, 54, 38, 72, 48, 86, 62, 34, 78, 44, 92, 58];
 
 function scrollToSection(sectionId: string) {
 	const section = document.getElementById(sectionId);
@@ -88,21 +86,10 @@ export function ObservationLayout({ song }: ObservationLayoutProps) {
 							<h2>Live Music Signal</h2>
 						</div>
 
-						<div className="observation-spectrum-card__bars" aria-hidden="true">
-							{Array.from({ length: 44 }, (_, index) => {
-								const barHeight = spectrumBarPattern[index % spectrumBarPattern.length];
-
-								const style = {
-									"--bar-height": `${barHeight}%`,
-									"--bar-delay": `${index * -0.055}s`
-								} as CSSProperties;
-
-								return <span key={index} style={style} />;
-							})}
-						</div>
+						<LiveAudioSpectrum className="observation-spectrum-card__bars" barCount={44} />
 
 						<span className="observation-spectrum-card__note">
-							Placeholder for now. Later this becomes a real Web Audio API spectrum synced to the video music.
+							Basic live spectrum foundation. This visual can be upgraded independently for this song later.
 						</span>
 					</div>
 				</section>

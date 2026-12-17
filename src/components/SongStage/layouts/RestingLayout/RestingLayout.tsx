@@ -1,5 +1,5 @@
-import type { CSSProperties } from "react";
 import type { Song } from "../../../../types/song";
+import { LiveAudioSpectrum } from "../../../AudioSpectrum/LiveAudioSpectrum";
 import { CharacterHero } from "../../shared/CharacterHero/CharacterHero";
 import { RestingSkillPanel } from "./components/RestingSkillPanel/RestingSkillPanel";
 import "./RestingLayout.css";
@@ -7,8 +7,6 @@ import "./RestingLayout.css";
 type RestingLayoutProps = {
 	song: Song;
 };
-
-const spectrumBarPattern = [34, 42, 58, 46, 72, 38, 52, 88, 62, 44, 76, 56];
 
 function scrollToSection(sectionId: string) {
 	const section = document.getElementById(sectionId);
@@ -85,21 +83,10 @@ export function RestingLayout({ song }: RestingLayoutProps) {
 							<h2>Soft Cryo Signal</h2>
 						</div>
 
-						<div className="resting-spectrum-card__bars" aria-hidden="true">
-							{Array.from({ length: 44 }, (_, index) => {
-								const barHeight = spectrumBarPattern[index % spectrumBarPattern.length];
-
-								const style = {
-									"--bar-height": `${barHeight}%`,
-									"--bar-delay": `${index * -0.055}s`
-								} as CSSProperties;
-
-								return <span key={index} style={style} />;
-							})}
-						</div>
+						<LiveAudioSpectrum className="resting-spectrum-card__bars" barCount={44} />
 
 						<span className="resting-spectrum-card__note">
-							Placeholder for now. Later this becomes a real Web Audio API spectrum synced to the video music.
+							Basic live spectrum foundation. This visual can be upgraded independently for this song later.
 						</span>
 					</div>
 				</section>

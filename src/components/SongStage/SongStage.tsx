@@ -12,6 +12,8 @@ import { FriendshipLayout } from "./layouts/FriendshipLayout/FriendshipLayout";
 import { PetsLayout } from "./layouts/PetsLayout/PetsLayout";
 import { KokoroeLayout } from "./layouts/KokoroeLayout/KokoroeLayout";
 
+import { SpectrumProvider } from "../AudioSpectrum/SpectrumProvider";
+
 type SongStageProps = {
 	song: Song;
 	currentSongIndex: number;
@@ -75,34 +77,37 @@ export function SongStage({
 	}
 
 	return (
-		<section className={`song-stage app-screen song-stage--${song.theme}`} style={style}>
-			<div className="song-stage__video-layer">
-				<SongVideoPlayer song={song} onReady={onStageReady} />
-			</div>
-
-			{renderSongLayout()}
-
-			<button className="song-stage__home-button" onClick={onReturnHome} aria-label="Return to homepage">
-				↑
-			</button>
-
-			{canGoPrevious && (
-				<button className="song-stage__nav song-stage__nav--left" onClick={onPrevious} aria-label="Go to previous song">
-					&lt;
+		<SpectrumProvider>
+			<section className={`song-stage app-screen song-stage--${song.theme}`} style={style}>
+				<div className="song-stage__video-layer">
+					<SongVideoPlayer song={song} onReady={onStageReady} />
+				</div>
+		
+				{renderSongLayout()}
+		
+				<button className="song-stage__home-button" onClick={onReturnHome} aria-label="Return to homepage">
+					↑
 				</button>
-			)}
-
-			{canGoNext && (
-				<button className="song-stage__nav song-stage__nav--right" onClick={onNext} aria-label="Go to next song">
-					&gt;
-				</button>
-			)}
-
-			{!letterCollected && (
-				<button className="song-secret-letter" onClick={onCollectLetter} aria-label={`Collect secret letter ${song.ui.secretLetter}`}>
-					<span>{song.ui.secretLetter}</span>
-				</button>
-			)}
-		</section>
+		
+				{canGoPrevious && (
+					<button className="song-stage__nav song-stage__nav--left" onClick={onPrevious} aria-label="Go to previous song">
+						&lt;
+					</button>
+				)}
+	
+				{canGoNext && (
+					<button className="song-stage__nav song-stage__nav--right" onClick={onNext} aria-label="Go to next song">
+						&gt;
+					</button>
+				)}
+	
+				{!letterCollected && (
+					<button className="song-secret-letter" onClick={onCollectLetter} aria-label={`Collect secret letter ${song.ui.secretLetter}`}>
+						<span>{song.ui.secretLetter}</span>
+					</button>
+				)}
+			</section>
+		</SpectrumProvider>
+		
 	);
 }

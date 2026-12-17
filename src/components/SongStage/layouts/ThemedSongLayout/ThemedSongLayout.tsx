@@ -1,5 +1,5 @@
-import type { CSSProperties } from "react";
 import type { Song } from "../../../../types/song";
+import { LiveAudioSpectrum } from "../../../AudioSpectrum/LiveAudioSpectrum";
 import { CharacterHero } from "../../shared/CharacterHero/CharacterHero";
 import { ThemedSkillPanel, type ThemedSkillMode } from "./components/ThemedSkillPanel/ThemedSkillPanel";
 import "./ThemedSongLayout.css";
@@ -27,8 +27,6 @@ type ThemedLayoutConfig = {
 		modes: ThemedSkillMode[];
 	};
 };
-
-const spectrumBarPattern = [30, 62, 44, 78, 52, 90, 36, 66, 48, 84, 58, 72];
 
 const layoutConfigs: Record<string, ThemedLayoutConfig> = {
 	"festival-nostalgia": {
@@ -387,21 +385,10 @@ export function ThemedSongLayout({ song }: ThemedSongLayoutProps) {
 							<h2>{config.spectrumTitle}</h2>
 						</div>
 
-						<div className="themed-spectrum-card__bars" aria-hidden="true">
-							{Array.from({ length: 44 }, (_, index) => {
-								const barHeight = spectrumBarPattern[index % spectrumBarPattern.length];
-
-								const style = {
-									"--bar-height": `${barHeight}%`,
-									"--bar-delay": `${index * -0.055}s`
-								} as CSSProperties;
-
-								return <span key={index} style={style} />;
-							})}
-						</div>
+						<LiveAudioSpectrum className="themed-spectrum-card__bars" barCount={44} />
 
 						<span className="themed-spectrum-card__note">
-							Placeholder for now. Later this becomes a real Web Audio API spectrum synced to the video music.
+							Basic live spectrum foundation. This visual can be upgraded independently for this song later.
 						</span>
 					</div>
 				</section>
